@@ -197,3 +197,10 @@ Success pages use the Contact banner title, one confirmation message, and a clea
 - The three form POST actions remain unchanged, and confirmation pages remain noindex. Do not redirect their POST targets.
 - Deploy by copying the entire directory contents into the existing GitHub repository, including build.mjs and _redirects. Existing environment variables remain unchanged.
 - After deploying, confirm both old and new public URLs, language switching, and all three Netlify forms and receipts. Submit the updated sitemap and request indexing of the homepage and clean canonical URLs once.
+
+## V56 — English name typography and multilingual metadata
+- Use Shibaura Corporation for English formal names, titles, descriptions, accessibility labels, copyright, and receipt text.
+- Keep the existing uppercase visual wordmarks, banner labels, logo images and favicons unchanged.
+- English og:site_name is Shibaura Corporation; Japanese and Chinese use 芝浦商事株式会社.
+- Main WebSite alternateName lists Shibaura Corporation and 芝浦商事. Google selects search appearance automatically.
+- V55 clean URLs, redirects, form actions and email delivery logic are unchanged.

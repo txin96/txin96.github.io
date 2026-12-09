@@ -204,3 +204,21 @@ Success pages use the Contact banner title, one confirmation message, and a clea
 - English og:site_name is Shibaura Corporation; Japanese and Chinese use 芝浦商事株式会社.
 - Main WebSite alternateName lists Shibaura Corporation and 芝浦商事. Google selects search appearance automatically.
 - V55 clean URLs, redirects, form actions and email delivery logic are unchanged.
+
+## V57 — URL-variant fix, 404 page, share image
+- `build.mjs` now writes root-absolute paths (`/styles.css`, `/en/business`) for links, assets and form actions in `dist`. Previously, relative links broke on URL variants Netlify also serves: `/en` and `/zh` without a trailing slash sent nav links to the Japanese pages, and `/company/` (trailing slash) loaded without CSS. Redirect rules can't fix this because Netlify ignores trailing slashes when matching rules. Source files still use relative links for local preview.
+- Form actions resolve to the same `/success.html`, `/en/success.html`, `/zh/success.html` targets as before (V55 rule kept: POST targets unchanged).
+- Added a trilingual `404.html` (noindex), served by Netlify for any missing URL.
+- `assets/shibaura-wordmark-original.png` is no longer published (excluded in `build.mjs`).
+- Added `assets/og-image.png` (1200×630) with `og:image` and `twitter:card` tags on all 18 pages.
+- `site.js` reformatted; behavior unchanged.
+- After deploying, check `/en`, `/zh`, `/company/`, a missing URL such as `/nope`, and submit each of the three contact forms once.
+
+## V58 — Localized error pages and deployment polish (2026-12-09)
+- Three branded 404 pages: root Japanese default, `/en/*` English fallback, `/zh/*` Simplified Chinese fallback. Non-forced language fallback rules preserve existing pages. Language switch on error pages links to the corresponding localized error page. All error pages are noindex and excluded from the sitemap.
+- Build output now points form actions directly to `/success`, `/en/success`, `/zh/success`; original local HTML actions remain relative. No forced redirects on success POST destinations. Existing form names, fields, event function and Resend environment variables are unchanged.
+- Japanese and Chinese home company-profile text uses the registered Japanese name. Corrected data-nosnippet wrappers on all company pages; no unconfirmed company registration information invented.
+- Localized navigation accessibility labels and respected reduced-motion preference. Original logo and favicon files unchanged.
+- Do not add slash-only forced redirects: Netlify normalizes paths before matching rules, which can lead to loops. Retain root-absolute paths in build output.
+- Deploy through the existing GitHub-connected Netlify project (build `node build.mjs`, publish `dist`). No DNS or environment variable changes required. Test valid pages, invalid URLs in all three languages (HTTP 404), and all three forms including actual receipt delivery on a deploy preview/production. Local checks cannot validate Netlify routing or actual Resend delivery.
+- Sitemap remains unchanged (15 URLs). No need to resubmit solely for this release.

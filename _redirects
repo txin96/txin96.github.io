@@ -14,3 +14,10 @@
 /zh/business.html /zh/business 301!
 /zh/news.html /zh/news 301!
 /zh/contact.html /zh/contact 301!
+
+# Localized 404 responses; non-forced fallbacks preserve existing static pages.
+/404 /404.html 404!
+/en/404 /en/404.html 404!
+/zh/404 /zh/404.html 404!
+/en/* /en/404.html 404
+/zh/* /zh/404.html 404

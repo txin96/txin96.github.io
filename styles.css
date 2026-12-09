@@ -329,3 +329,10 @@ html[lang="zh-CN"] .ui-arrow-diagonal {
 .success-content .notice-empty p { margin: 0; line-height: 1.9; }
 .success-content .text-button { margin-top: 26px; }
 @media(max-width:760px) { .success-content.section-space { padding: 36px 0 48px; } .success-content .notice-empty { padding: 16px 20px 20px; } .success-content .notice-empty h2 { font-size: 22px; } }
+
+
+
+/* Localized 404 pages */
+.error-content .notice-empty .error-code { font: 400 clamp(48px, 8vw, 76px)/1.1 Arial, sans-serif; letter-spacing: .08em; color: var(--navy); margin: 0 0 24px; }
+.error-content .notice-empty p + p { margin-top: 8px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

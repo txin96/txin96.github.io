@@ -15,9 +15,14 @@
 /zh/news.html /zh/news 301!
 /zh/contact.html /zh/contact 301!
 
-# Localized 404 responses; non-forced fallbacks preserve existing static pages.
-/404 /404.html 404!
-/en/404 /en/404.html 404!
-/zh/404 /zh/404.html 404!
-/en/* /en/404.html 404
-/zh/* /zh/404.html 404
+# Localized error responses (HTTP 404); keep real static pages accessible.
+/error /error.html 404!
+/en/error /en/error.html 404!
+/zh/error /zh/error.html 404!
+/404 /error.html 404!
+/en/404 /en/error.html 404!
+/zh/404 /zh/error.html 404!
+/en/404.html /en/error.html 404!
+/zh/404.html /zh/error.html 404!
+/en/* /en/error.html 404
+/zh/* /zh/error.html 404

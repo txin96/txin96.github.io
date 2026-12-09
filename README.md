@@ -222,3 +222,9 @@ Success pages use the Contact banner title, one confirmation message, and a clea
 - Do not add slash-only forced redirects: Netlify normalizes paths before matching rules, which can lead to loops. Retain root-absolute paths in build output.
 - Deploy through the existing GitHub-connected Netlify project (build `node build.mjs`, publish `dist`). No DNS or environment variable changes required. Test valid pages, invalid URLs in all three languages (HTTP 404), and all three forms including actual receipt delivery on a deploy preview/production. Local checks cannot validate Netlify routing or actual Resend delivery.
 - Sitemap remains unchanged (15 URLs). No need to resubmit solely for this release.
+
+## V60 — Localized error page naming
+- Editable templates: `error.html`, `en/error.html`, `zh/error.html`. No visible numeric error code.
+- Build generates `dist/404.html` from the Japanese template for Netlify's default fallback. Language-specific fallbacks retain HTTP 404, noindex and root-absolute links.
+- Remove old source `404.html`, `en/404.html`, `zh/404.html` from the Git repository when upgrading. Keep generated dist out of Git.
+- V59 company details, SEO, forms and receipt function are unchanged. Verify live HTTP status and page display after deployment.

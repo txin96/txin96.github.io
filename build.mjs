@@ -33,3 +33,7 @@ for (const dir of ['', 'en', 'zh']) {
     writeFileSync(join(dest, name), updated);
   }
 }
+
+// Netlify automatically serves this reserved filename for unmatched root paths.
+// The editable source is error.html; generate the fallback only at build time.
+cpSync(join(out, "error.html"), join(out, "404.html"));
